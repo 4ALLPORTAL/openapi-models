@@ -16,9 +16,9 @@ CloudServiceAdminConfigsPath:
             schema:
               $ref: '#/CloudServiceAdminConfigs'
       '403':
-        $ref: 'problem-1.0.0.yaml#/CloudServiceFeatureNotAssigned'
+        $ref: 'problem.yaml#/CloudServiceFeatureNotAssigned'
       default:
-        $ref: 'problem-1.0.0.yaml#/CloudServiceUnexpectedError'
+        $ref: 'problem.yaml#/CloudServiceUnexpectedError'
 
 CloudServiceIslandAssetPath:
   get:
@@ -78,15 +78,15 @@ CloudServiceIslandAssetPath:
           Cache-Control:
             $ref: '#/CloudServiceCacheControlHeader'
       '403':
-        $ref: 'problem-1.0.0.yaml#/CloudServiceFeatureNotAssigned'
+        $ref: 'problem.yaml#/CloudServiceFeatureNotAssigned'
       '404':
         description: Unknown configuration, or a file not referenced in `island_assets`.
         content:
           application/problem+json:
             schema:
-              $ref: 'problem-1.0.0.yaml#/CloudServiceProblem'
+              $ref: 'problem.yaml#/CloudServiceProblem'
       default:
-        $ref: 'problem-1.0.0.yaml#/CloudServiceUnexpectedError'
+        $ref: 'problem.yaml#/CloudServiceUnexpectedError'
 
 CloudServiceETagHeader:
   description: Weak ETag of the file, a hash of its content, e.g. `W/"3q2-7w"`.
