@@ -231,6 +231,42 @@ CloudServiceSnapInCloud:
       minItems: 1
       items:
         $ref: '#/CloudServiceConfigMethod'
+    actions:
+      type: array
+      description: |
+        Optional. Commands the admin area may trigger on the service through the Core, e.g.
+        re-indexing a module. The Core runs only the actions listed here and passes on only the
+        query parameters an action declares. Names are unique within a configuration.
+      items:
+        $ref: '#/CloudServiceAction'
+
+CloudServiceAction:
+  type: object
+  description: A command of the service the admin area may trigger through the Core.
+  required:
+    - name
+    - method
+    - endpoint
+  properties:
+    name:
+      type: string
+      description: Name of the action, unique within the configuration, e.g. `initial-import`.
+      pattern: '^[a-z][a-z0-9-]{0,63}$'
+    method:
+      $ref: '#/CloudServiceActionMethod'
+    endpoint:
+      type: string
+      description: |
+        Path at the gateway, e.g. `/nls/initial-import`; same rules as `endpoint` of the
+        configuration. The Core calls it without a body.
+    query:
+      type: array
+      description: |
+        Names of the query parameters the Core may pass on, each once; every other parameter is
+        rejected by the Core. Empty or missing: the action takes no parameters.
+      items:
+        type: string
+        pattern: '^[A-Za-z][A-Za-z0-9_.-]{0,63}$'
 
 CloudServiceConfigMethod:
   type: string
@@ -239,3 +275,9 @@ CloudServiceConfigMethod:
     - GET
     - PATCH
     - DELETE
+
+CloudServiceActionMethod:
+  type: string
+  description: HTTP method of an action.
+  enum:
+    - POST
