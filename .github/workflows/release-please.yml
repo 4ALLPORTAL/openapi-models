@@ -1,0 +1,22 @@
+# Tags every change to cloud-services/ as cloud-services-<version>, derived from the Conventional
+# Commits touching the folder (fix: patch, feat: minor, !/BREAKING CHANGE: major). A change opens a
+# release PR; merging it sets the tag and the GitHub release.
+name: release-please
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
